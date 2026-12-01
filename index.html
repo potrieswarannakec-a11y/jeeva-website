@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkle &amp; Co. Fancy Store</title>
+<meta name="description" content="Bangles, earrings, hair accessories, gifts and cosmetics. Shop little things that sparkle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#fff3f8; --ink:#2b1040; --magenta:#d1215f; --marigold:#ffb320;
+  --teal:#0e9a9a; --lilac:#e9ddff; --white:#fff;
+  --display:"Bagel Fat One","Trebuchet MS",sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--blush);color:var(--ink);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--blush);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{font-family:var(--display);font-size:1.6rem;text-decoration:none;color:var(--magenta)}
+nav ul{display:flex;gap:1.4rem;list-style:none;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:800}
+nav a:hover{color:var(--magenta)}
+
+/* hero */
+.hero{padding:3.5rem 0 4rem;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.01em}
+.hero p{max-width:34rem;margin:1.2rem 0 1.8rem}
+.btn{display:inline-block;background:var(--magenta);color:var(--white);font-weight:800;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--marigold);color:var(--ink);margin-left:.6rem}
+
+/* bangle stack: the memorable element */
+.stack{position:relative;aspect-ratio:1;max-width:420px;margin-inline:auto;width:100%}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--ink)}
+.r1{inset:4%;background:var(--magenta);animation:spin 40s linear infinite}
+.r2{inset:16%;background:var(--marigold)}
+.r3{inset:28%;background:var(--teal)}
+.r4{inset:40%;background:var(--lilac)}
+.r5{inset:46%;background:var(--blush)}
+.r1::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,transparent 0 10deg,rgba(255,255,255,.35) 10deg 12deg)}
+.tag{position:absolute;right:-2%;bottom:6%;background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:.4rem .9rem;font-weight:800;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* sections */
+section{padding:3.5rem 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin-bottom:.5rem}
+.sub{max-width:36rem;margin-bottom:2rem}
+
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.cat{display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:1rem;border:2px solid var(--ink);border-radius:20px;text-decoration:none;font-weight:800;font-size:1.1rem}
+.cat span{display:block;font-weight:600;font-size:.9rem;opacity:.8}
+.cat:nth-child(1){background:var(--magenta);color:#fff;border-radius:20px 20px 70px 20px}
+.cat:nth-child(2){background:var(--marigold);border-radius:20px 70px 20px 20px}
+.cat:nth-child(3){background:var(--teal);color:#fff;border-radius:70px 20px 20px 20px}
+.cat:nth-child(4){background:var(--lilac)}
+.cat:nth-child(5){background:var(--white)}
+.cat:hover{transform:translateY(-3px)}
+
+.products{background:var(--ink);color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem}
+.item{background:var(--blush);color:var(--ink);border-radius:18px;overflow:hidden}
+.pic{display:grid;place-items:center;height:170px;font-size:4rem}
+.item:nth-child(1) .pic{background:#ffd3e4}
+.item:nth-child(2) .pic{background:#ffe7ad}
+.item:nth-child(3) .pic{background:#bdeeee}
+.item:nth-child(4) .pic{background:var(--lilac)}
+.info{padding:1rem 1.1rem 1.2rem}
+.info h3{font-size:1.1rem}
+.info p{font-size:.92rem;opacity:.8}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;font-weight:800}
+.price button{font:inherit;font-weight:800;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.price button:hover{background:var(--magenta)}
+
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.perks h3{font-size:1.1rem;margin-bottom:.2rem}
+
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:1.5rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem}
+dt{font-weight:800}
+form{display:grid;gap:.8rem}
+label{font-weight:800;font-size:.95rem}
+input,textarea{width:100%;font:inherit;padding:.65rem .8rem;border:2px solid var(--ink);border-radius:12px;background:var(--blush)}
+form .btn{border-radius:12px;cursor:pointer;font:inherit;font-weight:800}
+#msg{font-weight:800;color:var(--teal);min-height:1.4em}
+
+footer{border-top:2px solid var(--ink);padding:1.5rem 0;text-align:center;font-size:.95rem}
+
+@media (max-width:760px){
+  .hero .wrap,.visit .wrap{grid-template-columns:1fr}
+  .stack{max-width:300px}
+  .btn.alt{margin:.6rem 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Sparkle &amp; Co.</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#new">New in</a></li>
+        <li><a href="#why">Why us</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Little things that sparkle.</h1>
+        <p>Bangles, earrings, hair accessories, gifts and cosmetics for every festival, birthday and ordinary Tuesday. Pick it up in store or order online.</p>
+        <a class="btn" href="#new">Shop new arrivals</a>
+        <a class="btn alt" href="#visit">Find the store</a>
+      </div>
+      <div class="stack" role="img" aria-label="Stack of colourful bangles">
+        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+        <div class="ring r4"></div><div class="ring r5"></div>
+        <div class="tag">Bangles from ₹49</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>Shop by category</h2>
+      <p class="sub">Everything is sorted by what you are looking for, so you can find it fast.</p>
+      <div class="cats">
+        <a class="cat" href="#new">Bangles<span>Glass, metal, silk thread</span></a>
+        <a class="cat" href="#new">Earrings<span>Jhumkas, studs, hoops</span></a>
+        <a class="cat" href="#new">Hair accessories<span>Clips, bands, scrunchies</span></a>
+        <a class="cat" href="#new">Gifts<span>Under ₹199 and up</span></a>
+        <a class="cat" href="#new">Cosmetics<span>Bindis, kajal, lip care</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="new" class="products">
+    <div class="wrap">
+      <h2>New in this week</h2>
+      <p class="sub">Fresh stock, limited pieces. When a design sells out, it is gone.</p>
+      <div class="grid">
+        <article class="item">
+          <div class="pic" aria-hidden="true">💍</div>
+          <div class="info"><h3>Silk thread bangle set</h3><p>Set of 12, assorted colours</p>
+            <div class="price"><span>₹149</span><button type="button" data-name="Silk thread bangle set">Add</button></div></div>
+        </article>
+        <article class="item">
+          <div class="pic" aria-hidden="true">✨</div>
+          <div class="info"><h3>Golden jhumka earrings</h3><p>Lightweight, skin-safe finish</p>
+            <div class="price"><span>₹199</span><button type="button" data-name="Golden jhumka earrings">Add</button></div></div>
+        </article>
+        <article class="item">
+          <div class="pic" aria-hidden="true">🎀</div>
+          <div class="info"><h3>Satin scrunchie trio</h3><p>Soft on hair, three shades</p>
+            <div class="price"><span>₹99</span><button type="button" data-name="Satin scrunchie trio">Add</button></div></div>
+        </article>
+        <article class="item">
+          <div class="pic" aria-hidden="true">🎁</div>
+          <div class="info"><h3>Mini gift hamper</h3><p>Wrapped and ready to give</p>
+            <div class="price"><span>₹349</span><button type="button" data-name="Mini gift hamper">Add</button></div></div>
+        </article>
+      </div>
+      <p id="cartline" style="margin-top:1.4rem;font-weight:800" aria-live="polite">Your basket is empty.</p>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Why shop with us</h2>
+      <div class="perks" style="margin-top:1.5rem">
+        <div><h3>Honest prices</h3><p>Every item is priced on the tag and on this page. No surprises at the counter.</p></div>
+        <div><h3>Free gift wrap</h3><p>Tell us the occasion and we wrap it at no extra cost.</p></div>
+        <div><h3>Easy exchange</h3><p>Wrong size or colour? Exchange within 7 days with your bill.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap">
+      <div class="card">
+        <h2>Visit the store</h2>
+        <dl>
+          <dt>Address</dt><dd>Your street, your town, PIN code</dd>
+          <dt>Hours</dt><dd>Mon to Sat, 10 am to 9 pm<br>Sun, 11 am to 7 pm</dd>
+          <dt>Phone</dt><dd><a href="tel:+910000000000">+91 00000 00000</a></dd>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/910000000000">Message us</a></dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h2>Ask us anything</h2>
+        <form id="contact">
+          <div><label for="n">Your name</label><input id="n" name="name" required></div>
+          <div><label for="m">What are you looking for?</label><textarea id="m" name="message" rows="3" required></textarea></div>
+          <button class="btn" type="submit">Send message</button>
+          <p id="msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Sparkle &amp; Co. All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var count = 0, line = document.getElementById('cartline');
+  document.querySelectorAll('.price button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      count++;
+      line.textContent = count + (count === 1 ? ' item' : ' items') + ' in your basket. Last added: ' + b.dataset.name + '.';
+    });
+  });
+
+  document.getElementById('contact').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('msg').textContent = 'Message sent. We will reply soon.';
+    this.reset();
+  });
+</script>
+</body>
+</html>
